@@ -1,17 +1,19 @@
-{ config, lib, pkgs, ... }:
-
+# Settings shared by every machine.
+{ pkgs, ... }:
 {
   imports = [
+    ./nix.nix
     ./workstation.nix
   ];
 
-  nix.settings.extra-substituters = [ "https://fossi-foundation.org" ];
-  nix.settings.extra-trusted-public-keys = [ "nix-cache.fossi-foundation.org:3+K59iFwXqKsL7BNu6Guy0v+uTlwsxYQxjspXzqLYQs=" ];
+  users.users.nixos = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" ];
+    shell = pkgs.fish;
+  };
 
-  services.openssh.enable = true;
-  services.openssh.ports = [ 2224 ];
-
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  nixpkgs.config.allowUnfree = true;
+  services.openssh = {
+    enable = true;
+    ports = [ 2224 ];
+  };
 }
-

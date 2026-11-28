@@ -1,0 +1,7 @@
+# Helix already starts nixd for Nix files. This only tells nixd where to find
+# this flake's packages and options, for completion and hover docs.
+[language-server.nixd.config.nixd.nixpkgs]
+expr = "import (builtins.getFlake (toString ./.)).inputs.nixpkgs { }"
+
+[language-server.nixd.config.nixd.options.nixos]
+expr = "(builtins.getFlake (toString ./.)).nixosConfigurations.wsl.options"

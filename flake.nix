@@ -7,27 +7,30 @@
     nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, nixos-wsl, ... }: {
-    nixosConfigurations = {
-      # WSL Machine
-      wsl = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
+  outputs =
+    { nixpkgs, nixos-wsl, ... }:
+    let
+      # Every host gets ./common and ./hosts/<name>, plus any extra modules.
+      mkHost =
+        name: modules:
+        nixpkgs.lib.nixosSystem {
+          modules = [
+            { networking.hostName = name; }
+            ./common
+            ./hosts/${name}
+          ]
+          ++ modules;
+        };
+    in
+    {
+      nixosConfigurations = {
+        wsl = mkHost "wsl" [
           nixos-wsl.nixosModules.default
-          ./common
-          ./hosts/wsl
+          ./modules/wsl.nix
         ];
-      };
 
-      # Example Second Machine (Bare-metal PC/Laptop)
-      desktop = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
-          ./common
-          ./hosts/desktop
-        ];
+        # Bare metal: add hosts/desktop/{default,hardware-configuration}.nix, then
+        # desktop = mkHost "desktop" [ ];
       };
     };
-  };
 }
-
