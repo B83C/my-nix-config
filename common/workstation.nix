@@ -60,5 +60,7 @@
     claude-code
     opencode
     codex
+
+    gh 
   ];
 }
