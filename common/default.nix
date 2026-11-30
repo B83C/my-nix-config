@@ -4,6 +4,7 @@
   imports = [
     ./nix.nix
     ./workstation.nix
+    ./helix.nix
   ];
 
   users.users.nixos = {

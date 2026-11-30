@@ -1,0 +1,43 @@
+# Helix user language config, managed by nix-config. NixOS links it to
+# ~/.config/helix/languages.toml (see common/helix.nix); edit it here.
+
+[[language]]
+name = "python"
+language-servers = [ "pyright", "ruff" ]
+
+[language-server.pyright]
+command = "pyright-langserver"
+args = [ "--stdio" ]
+
+[[language]]
+name = "nix"
+language-servers = [ "nixd" ]
+
+[language-server.nixd]
+command = "nixd"
+
+[language-server.nixd.config.nixd.nixpkgs]
+expr = "import <nixpkgs> {}"
+
+[language-server.nixd.config.nixd.options.nixos]
+expr = "(import <nixpkgs/nixos> {}).options"
+
+# Markdown: Helix's defaults, marksman and markdown-oxide, are both installed.
+
+# Verilog and SystemVerilog (.v .vh .sv .svh). slang-server gives completion,
+# hover, go-to-definition and semantic errors. verible adds style lint and
+# formatting; it reads a .rules.verible_lint file found up the directory tree.
+[language-server.slang-server]
+command = "slang-server"
+
+[language-server.verible]
+command = "verible-verilog-ls"
+args = [ "--rules_config_search" ]
+
+[[language]]
+name = "verilog"
+file-types = [ "v", "vh", "sv", "svh" ]
+language-servers = [ "slang-server", "verible" ]
+formatter = { command = "verible-verilog-format", args = [ "-" ] }
+
+# VHDL uses Helix's default server, vhdl_ls, from the vhdl-ls package.

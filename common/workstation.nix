@@ -49,6 +49,12 @@
     taplo
     vscode-langservers-extracted
     marksman
+    markdown-oxide
+
+    # hardware description languages
+    slang-server
+    verible
+    vhdl-ls
 
     # toolchains
     gnumake
@@ -61,6 +67,6 @@
     opencode
     codex
 
-    gh 
+    gh
   ];
 }
